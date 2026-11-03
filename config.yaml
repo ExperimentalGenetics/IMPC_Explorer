@@ -1,0 +1,101 @@
+global:
+  data:
+    h5ad_file: data/EO_data_DR24_2026-08-14.h5ad
+    layers:
+      raw: X
+      original_missing: original_missing
+      zscore: zscore
+      robust_zscore: robust_zscore
+      age: age
+      weight: weight
+  weight_parameters:
+    early_weight: min_6-8
+    late_weight: max_14-16
+    weight_gain: weight_gain
+  cohorts:
+    source:
+      control: control
+      mutant: experimental
+    app:
+      control: control
+      mutant: mutant
+  procedure_exclusions: [max, min, weight]
+  age_week_days: 7
+
+notebook:
+  descriptive_analysis:
+    reported_layer_keys: [original_missing, zscore, robust_zscore, age, weight]
+
+streamlit:
+  app:
+    page_title: IMPC Metabolic Data Explorer
+    page_icon: "🐭"
+    layout: wide
+    title: IMPC Metabolic Data Explorer
+  data_source:
+    layer_display_order: [raw, zscore, robust_zscore, age, weight]
+    layer_labels:
+      raw: Original values (X)
+      zscore: Z-score
+      robust_zscore: Robust z-score
+      age: Age
+      weight: Body weight
+  controls:
+    methods: [same_week, global]
+    labels:
+      same_week: Same week
+      global: Global
+    default_method: same_week
+  rankings:
+    layer_options: [raw, zscore, robust_zscore]
+    default_layers:
+      early_weight: zscore
+      late_weight: zscore
+      weight_gain: raw
+  pagination:
+    page_size_options: [10, 25, 50, 100]
+    default_page_size: 25
+    row_height_pixels: 35
+    header_height_pixels: 38
+  display:
+    minimum_mice_warning: 5
+    selection_statistics_header_rows: 2
+    category_colors:
+      mutants_male_hom: "#3CB371"
+      mutants_male_het: "#48D1CC"
+      controls_male: "#27408B"
+      mutants_female_hom: "#ffb122"
+      mutants_female_het: "#ea801a"
+      controls_female: "#CD0000"
+  bulk_plots:
+    facet_vertical_spacing: 0.03
+    facet_title_yshift_pixels: 8
+  single_gene_plots:
+    mutant_point_jitter_width: 0.15
+    mutant_point_size: 9
+    mutant_zygosity_symbols:
+      homozygote: circle
+      heterozygote: triangle-up
+      hemizygote: triangle-up
+  comparison:
+    layer_options: [raw, zscore, robust_zscore]
+    default_layer: raw
+    point_size: 10
+    control_marker_line_width: 2.0
+    figure_size_pixels: 800
+    layout_column_ratios: [1, 4, 1]
+    subplot_column_widths: [0.22, 0.78]
+    subplot_row_heights: [0.78, 0.22]
+    subplot_horizontal_spacing: 0.04
+    subplot_vertical_spacing: 0.04
+    parallel_layer_options: [zscore, robust_zscore]
+    parallel_default_layer: zscore
+    parallel_minimum_width_pixels: 900
+    parallel_width_per_parameter_pixels: 130
+    parallel_height_pixels: 650
+    parallel_line_width: 1.5
+    parallel_line_opacity: 0.45
+    sex_symbols:
+      female: circle
+      male: diamond
+      unknown: x

@@ -1,0 +1,23 @@
+# Data (large files, not versioned)
+data/
+*.h5ad
+
+# Local runtime artifacts
+logs/
+runs/
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+__init__.py
+.gitkeep
+
+

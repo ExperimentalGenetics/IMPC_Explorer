@@ -1,0 +1,16 @@
+name: impc_explorer
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - matplotlib
+  - numpy
+  - omegaconf
+  - pandas
+  - scipy
+  - streamlit
+  - ipykernel
+  - pip
+  - pip:
+      - anndata
+      - plotly

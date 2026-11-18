@@ -1,6 +1,7 @@
-name: impc_explorer
+name: impc-metabolic-explorer
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
   - python=3.11
   - matplotlib

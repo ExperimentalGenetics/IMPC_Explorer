@@ -1,0 +1,7 @@
+streamlit
+plotly
+anndata
+numpy
+pandas
+omegaconf
+scipy

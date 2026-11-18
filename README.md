@@ -23,27 +23,58 @@ CSV.
 
 ## Quick start
 
-### Conda
+### 1. Prepare and verify the data file
+
+Complete this step before starting the app with either Conda or Docker.
+
+1. Create the data directory in the repository root:
+
+   ```bash
+   mkdir -p data
+   ```
+
+2. Download the compatible AnnData (`.h5ad`) file from the
+   [Helmholtz Munich Repository](https://doi.org/10.82296/hmgu-nefeli.b5cz3-9vs76)
+   and place it in `data/`. Creating the directory alone does not provide the
+   required data file.
+3. Set `global.data.h5ad_file` in `config.yaml` to the file's path relative to
+   the repository root. The default is:
+
+   ```yaml
+   global:
+     data:
+       h5ad_file: data/EO_data_DR24_2026-08-14.h5ad
+   ```
+
+4. Verify that the configured file exists, is readable, and is not empty
+   (adjust the path below if you changed it):
+
+   ```bash
+   file=data/EO_data_DR24_2026-08-14.h5ad
+   [[ -f "$file" && -r "$file" && -s "$file" ]] && echo "Data file is available."
+   ```
+
+   Continue only after this prints `Data file is available.`
+
+### 2. Start the application
+
+#### Conda
 
 ```bash
 conda env create -f environment.yml
-conda activate impc_explorer
-mkdir -p data
+conda activate impc-metabolic-explorer
 streamlit run streamlit/app.py
 ```
 
-Download the `.h5ad` file from the
-[Helmholtz Munich Repository](https://doi.org/10.82296/hmgu-nefeli.b5cz3-9vs76),
-place it in `data/`, then set `global.data.h5ad_file` in `config.yaml` to its
-relative path. The application is available at `http://localhost:8501`.
+The application is available at `http://localhost:8501`.
 
-### Docker
+#### Docker
 
 ```bash
-docker build -t impc-explorer .
+docker build -t impc-metabolic-explorer .
 docker run --rm -p 8501:8501 \
   -v /path/to/data:/app/data \
-  impc-explorer
+  impc-metabolic-explorer
 ```
 
 The mounted folder must contain the file configured by
@@ -83,6 +114,7 @@ src/             Application and analysis logic
 streamlit/       Streamlit entry point
 config.yaml      Application configuration
 environment.yml  Reproducible Conda environment
+requirements.txt Python dependencies for pip
 Dockerfile       Container build definition
 ```
 

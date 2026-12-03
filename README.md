@@ -10,6 +10,11 @@ CSV.
 > data. Download the compatible AnnData (`.h5ad`) file from the
 > Helmholtz Munich Repository at https://doi.org/10.82296/hmgu-nefeli.b5cz3-9vs76
 > and place it in `data/` before starting the app.
+> 
+> For a detailed description of the application read our paper:
+> 
+> **"IMPC Metabolic Data Explorer: An Interactive Resource for Investigating Genetic Determinants of Metabolic Phenotypes in Mice"**
+> ([10.64898/2026.12.01.770441 (bioRxiv)](https://doi.org/10.64898/2026.12.01.770441))
 
 ## Features
 
